@@ -2,7 +2,7 @@
 
 ## Overview
 
-This is the [Ekipa Fanihy](https://ekipafanihy.org) website — a Jekyll static site deployed via Cloudflare Pages. It shares the same base structure as the [Brook Lab website](https://brooklab.org) ([brooklabteam/www](https://github.com/brooklabteam/www)).
+This is the [Ekipa Fanihy](https://ekipafanihy.org) website — a Jekyll static site deployed as a Cloudflare Worker (static assets). It shares the same base structure as the [Brook Lab website](https://brooklab.org) ([brooklabteam/www](https://github.com/brooklabteam/www)).
 
 **Refer to [brooklabteam/www CLAUDE.md](https://github.com/brooklabteam/www/blob/main/CLAUDE.md) for full documentation** on local development, repository structure, adding news posts, top-level pages, navigation, site configuration, and deployment — the conventions are the same.
 
@@ -22,10 +22,10 @@ Many pages have both English and Malagasy versions:
 
 `_config.yml` points to `https://ekipafanihy.org`. Update this file if the site URL changes.
 
-### Cloudflare Worker (migration in progress)
+### Cloudflare Worker
 
-The site is moving from Cloudflare Pages to a Cloudflare Worker with static assets (see `brooklabteam/www-infra` `TODO.md`, "Next big project"). Until cutover, **Pages still serves production** and `functions/pio/[[path]].js` stays.
+The site runs as the Cloudflare Worker `www-ekipafanihy` (moved from Cloudflare Pages in December 2026; the Pages project is deleted). Workers Builds builds `main` with `bundle install && bundle exec jekyll build` and runs `npx wrangler deploy`. Hosting and DNS details live in `brooklabteam/www-infra`.
 
-- `wrangler.jsonc`: Worker `www-ekipafanihy`, serves `_site`, runs `src/worker.js` first only for `/pio/*`. The production domain is deliberately not declared yet.
-- `src/worker.js`: the Plausible proxy (same behavior as the Pages Function); `ANALYTICS_HOSTS` is the one per-site line. Canonical copy: `www-infra/shared/src/worker.js`.
-- `package.json` exists only for `wrangler`; `.node-version` pins Node for the Workers build. Jekyll still builds the site (`bundle exec jekyll build`).
+- `wrangler.jsonc`: serves `_site`, runs `src/worker.js` first only for `/pio/*`, and enables `workers.dev` preview URLs. The production domain is a Custom Domain set in the dashboard, not here.
+- `src/worker.js`: the Plausible proxy. `ANALYTICS_HOSTS` is the one per-site line; canonical copy is `www-infra/shared/src/worker.js`. Only `ekipafanihy.org` forwards to Plausible; previews and `workers.dev` get an inert response.
+- `package.json` exists only for `wrangler`; `.node-version` pins Node. CI runs `wrangler deploy --dry-run` to validate the config.
