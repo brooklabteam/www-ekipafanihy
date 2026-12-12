@@ -1,7 +1,6 @@
 ---
-layout: page
+layout: ../layouts/Page.astro
 title: Asa
-permalink: /work-mg
 ---
 ## Fikarohana
 

@@ -1,7 +1,6 @@
 ---
-layout: page
+layout: ../layouts/Page.astro
 title: Ekipa
-permalink: /team-mg
 ---
 ## Mpikambana vaovao
 

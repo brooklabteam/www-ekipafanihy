@@ -1,0 +1,38 @@
+---
+import { site } from "../site.mjs";
+const { title, url } = Astro.props;
+const fullTitle = title === "Ekipa Fanihy" ? "Ekipa Fanihy" : `${title} - Ekipa Fanihy`;
+const canonical = `${site.url}${url}`;
+const sizes = [57, 60, 72, 76, 114, 120, 144, 152, 180];
+---
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width" />
+  <title>{fullTitle}</title>
+  <link rel="stylesheet" type="text/css" href="/assets/style.css" />
+  <link rel="canonical" href={canonical} />
+  <link rel="alternate" type="application/rss+xml" title={`${site.title} RSS feed`} href="/feed.xml" />
+  <meta property="og:site_name" content={site.title} />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:title" content={title} />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content={canonical} />
+  <link rel="canonical" href={canonical} />
+  <meta name="description" content={site.description} />
+  <meta property="og:description" content={site.description} />
+  <meta property="og:image" content="/assets/img/EkipaFanihyLogoWhite.png" />
+  <meta property="twitter:image" content="/assets/img/EkipaFanihyLogoWhite.png" />
+  {sizes.map((s) => <link rel="apple-touch-icon" sizes={`${s}x${s}`} href={`/assets/img/favicon/apple-icon-${s}x${s}.png`} />)}
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/img/favicon/android-icon-192x192.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="96x96" href="/assets/img/favicon/favicon-96x96.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/img/favicon/favicon-16x16.png" />
+  <link rel="manifest" href="/assets/img/favicon/manifest.json" />
+  <script is:inline async src="/pio/js/pa-Sgvh9CVWmXJRGx35iMWQM.js"></script>
+  <script is:inline>
+    window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
+    plausible.init({
+      endpoint: "/pio/api/event"
+    })
+  </script>
+</head>

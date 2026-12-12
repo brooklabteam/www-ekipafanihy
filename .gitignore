@@ -14,3 +14,6 @@ _site/
 node_modules/
 .wrangler/
 .dev.vars*
+
+# Astro
+.astro/

@@ -1,0 +1,24 @@
+---
+// Jekyll's _layouts/default.html. The Malagasy header is used when the page URL contains "mg",
+// as before.
+import Head from "../components/Head.astro";
+import Header from "../components/Header.astro";
+import HeaderMg from "../components/HeaderMg.astro";
+import Footer from "../components/Footer.astro";
+import { pageUrl } from "../site.mjs";
+const { title } = Astro.props;
+const url = pageUrl(Astro.url.pathname);
+---
+<!doctype html>
+<html lang="en">
+  <Head title={title} url={url} />
+  <body>
+    <div class="site-wrapper">
+      {url.includes("mg") ? <HeaderMg title={title} /> : <Header title={title} />}
+      <main>
+        <slot />
+      </main>
+      <Footer />
+    </div>
+  </body>
+</html>

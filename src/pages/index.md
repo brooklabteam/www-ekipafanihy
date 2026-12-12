@@ -1,5 +1,5 @@
 ---
-layout: home
+layout: ../layouts/Home.astro
 title: Ekipa Fanihy
 ---
 
