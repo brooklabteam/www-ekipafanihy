@@ -3,6 +3,8 @@
 # site; the exclude lists below it are per site (this site's own host, bot-blocking sites,
 # pages whose links aren't ours to fix). See www-infra topics/link-checking.md.
 
+no_progress = true
+
 # Only links to other sites. Internal links are checked on every push by scripts/check-links.mjs.
 scheme = ["https", "http"]
 exclude_all_private = true
