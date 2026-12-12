@@ -40,9 +40,23 @@ function ids(file) {
   return idCache.get(file);
 }
 
+// Remove <!-- ... --> comments by scanning (not by a regex replace, which can leave a "<!--" behind).
+function stripComments(html) {
+  let out = "";
+  let i = 0;
+  for (;;) {
+    const start = html.indexOf("<!--", i);
+    if (start < 0) return out + html.slice(i);
+    out += html.slice(i, start);
+    const end = html.indexOf("-->", start + 4);
+    if (end < 0) return out; // unterminated comment: the rest is comment
+    i = end + 3;
+  }
+}
+
 const errors = [];
 for (const page of files.filter((f) => f.endsWith(".html") && !f.startsWith("/assets/"))) {
-  const html = readFileSync(join(root, page), "utf8").replace(/<!--[\s\S]*?-->/g, "");
+  const html = stripComments(readFileSync(join(root, page), "utf8"));
   for (const m of html.matchAll(/<img\b[^>]*>/gi)) {
     if (!/\balt=/i.test(m[0])) errors.push(`${page}: <img> without alt: ${m[0].slice(0, 90)}`);
   }

@@ -8,14 +8,11 @@ import { fileURLToPath } from "node:url";
 
 const HREF_ATTR = /(<a\s[^>]*\bhref=")([^"]*)(")/gi;
 
-// Ruby: raw_href.gsub("&amp;","&").gsub("&quot;",'"')... (same order)
+// Decode the five entities the Ruby plugin handled, in ONE pass (so "&amp;quot;" becomes "&quot;",
+// not a quote). The Ruby version chained the replacements, which double-unescaped that input.
+const ENTITIES = { "&amp;": "&", "&quot;": '"', "&#39;": "'", "&lt;": "<", "&gt;": ">" };
 function unescapeHtml(s) {
-  return s
-    .replaceAll("&amp;", "&")
-    .replaceAll("&quot;", '"')
-    .replaceAll("&#39;", "'")
-    .replaceAll("&lt;", "<")
-    .replaceAll("&gt;", ">");
+  return s.replace(/&(?:amp|quot|#39|lt|gt);/g, (m) => ENTITIES[m]);
 }
 
 // Only http(s) URLs with a host are candidates (Ruby: URI::HTTP / URI::HTTPS).
@@ -30,6 +27,9 @@ function parseHttp(href) {
 export function tag(content, hostname) {
   return content.replace(HREF_ATTR, (whole, pre, rawHref, post) => {
     const href = unescapeHtml(rawHref);
+    // Ruby's URI.parse raised on these and the link was left alone; so do we (this also keeps a
+    // decoded quote from ending the href attribute when we write the URL back).
+    if (/[\s"<>]/.test(href)) return whole;
     const u = parseHttp(href);
     if (!u) return whole;
     if (u.host === hostname.toLowerCase()) return whole;
