@@ -7,3 +7,11 @@ plugins:
 
 include:
   - _redirects
+
+# Repo files that are not part of the site. Jekyll would otherwise copy them
+# into _site and publish them (e.g. https://ekipafanihy.org/CLAUDE.md).
+exclude:
+  - CLAUDE.md
+  - README.md
+  - ekipafanihy.Rproj
+  - functions
