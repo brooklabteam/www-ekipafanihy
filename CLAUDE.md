@@ -2,15 +2,36 @@
 
 ## Overview
 
-This is the [Ekipa Fanihy](https://ekipafanihy.org) website — a Jekyll static site deployed as a Cloudflare Worker (static assets). It shares the same base structure as the [Brook Lab website](https://brooklab.org) ([brooklabteam/www](https://github.com/brooklabteam/www)).
+This is the [Ekipa Fanihy](https://ekipafanihy.org) website — an [Astro](https://astro.build) static site deployed as a Cloudflare Worker (static assets). It shares the same base structure as the [Brook Lab website](https://brooklab.org) ([brooklabteam/www](https://github.com/brooklabteam/www)).
 
-**Refer to [brooklabteam/www CLAUDE.md](https://github.com/brooklabteam/www/blob/main/CLAUDE.md) for full documentation** on local development, repository structure, adding news posts, top-level pages, navigation, site configuration, and deployment — the conventions are the same.
+**Not Jekyll any more (since 2026-12-12).** This site was ported to Astro first, as the pilot for the other three Brook Lab sites; see `brooklabteam/www-infra` `topics/ssg-migration.md`. The [brooklabteam/www CLAUDE.md](https://github.com/brooklabteam/www/blob/main/CLAUDE.md) still describes the Jekyll sites, so its notes on layouts, `_config.yml` and `bundle` do not apply here.
+
+## Local Development
+
+```bash
+npm install        # first time or after package.json changes
+npm run dev        # Astro dev server at http://localhost:4321
+npm run build      # build to _site (what Cloudflare deploys)
+node scripts/check-links.mjs   # internal link check on _site (CI runs it)
+```
+
+Node is pinned in `.node-version`.
+
+## Structure
+
+- `src/pages/*.md`: the pages. The file name is the URL (`team.md` is `/team`). Front matter: `layout: ../layouts/Page.astro` (or `Home.astro`) and `title`.
+- `src/layouts/` (`Base`, `Home`, `Page`) and `src/components/` (`Head`, `Header`, `HeaderMg`, `Footer`): the page chrome. The Malagasy header is used when the URL contains `mg`. Navigation is hardcoded in `Header.astro` and `HeaderMg.astro`.
+- `src/pages/404.astro`, `feed.xml.ts`, `sitemap.xml.ts`, `robots.txt.ts`: the 404 page and the generated files, with the same URLs as before.
+- `src/site.mjs`: site title, description and URL.
+- `src/integrations/outbound-ref.mjs`: adds `?ref=ekipafanihy.org` to links to other sites in built pages (not to files in `public/`).
+- `public/`: copied as is. `public/assets/` is the images and `style.css`; `public/_redirects` is the redirect list.
+- `astro.config.mjs`: `outDir: "_site"` and `build.format: "file"`, so `team.html` is served at `/team`, with no trailing slash, and `wrangler.jsonc` stays the same.
 
 ## Ekipa Fanihy–Specific Notes
 
 ### Bilingual Content
 
-Many pages have both English and Malagasy versions:
+Many pages (in `src/pages/`) have both English and Malagasy versions:
 
 | English file | Malagasy file | Notes |
 |---|---|---|
@@ -20,12 +41,12 @@ Many pages have both English and Malagasy versions:
 
 ### Site Configuration
 
-`_config.yml` points to `https://ekipafanihy.org`. Update this file if the site URL changes.
+`astro.config.mjs` and `src/site.mjs` point to `https://ekipafanihy.org`. Update both if the site URL changes (and `ANALYTICS_HOSTS` in `src/worker.js`).
 
 ### Cloudflare Worker
 
-The site runs as the Cloudflare Worker `www-ekipafanihy` (moved from Cloudflare Pages in December 2026; the Pages project is deleted). Workers Builds builds `main` with `bundle install && bundle exec jekyll build` and runs `npx wrangler deploy`. Hosting and DNS details live in `brooklabteam/www-infra`.
+The site runs as the Cloudflare Worker `www-ekipafanihy` (moved from Cloudflare Pages in December 2026; the Pages project is deleted). Workers Builds builds `main` with `npm run build` (set in the dashboard) and runs `npx wrangler deploy`. Hosting and DNS details live in `brooklabteam/www-infra`.
 
 - `wrangler.jsonc`: serves `_site`, runs `src/worker.js` first only for `/pio/*`, and enables `workers.dev` preview URLs. The production domain is a Custom Domain set in the dashboard, not here.
 - `src/worker.js`: the Plausible proxy. `ANALYTICS_HOSTS` is the one per-site line; canonical copy is `www-infra/shared/src/worker.js`. Only `ekipafanihy.org` forwards to Plausible; previews and `workers.dev` get an inert response.
-- `package.json` exists only for `wrangler`; `.node-version` pins Node. CI runs `wrangler deploy --dry-run` to validate the config.
+- `package.json` has Astro and `wrangler`; `.node-version` pins Node. CI runs `npm run build`, the link check, `npm audit --audit-level=high` and `wrangler deploy --dry-run`.

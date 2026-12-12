@@ -1,7 +1,7 @@
 {
   // Cloudflare Worker (static assets) for ekipafanihy.org. Config: www-infra topics/build-and-deploy.md.
   // The Workers Builds build command is set in the dashboard (Workers Builds ignores [build] here):
-  //   bundle install && bundle exec jekyll build
+  //   npm run build   (Astro; output goes to _site)
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "www-ekipafanihy",
   "main": "src/worker.js",
