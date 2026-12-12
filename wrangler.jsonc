@@ -9,6 +9,10 @@
   "observability": {
     "enabled": true
   },
+  // Branch/PR previews on workers.dev (<branch>-www-ekipafanihy.carabrook.workers.dev).
+  // Set here rather than in the dashboard so it stays in version control.
+  "preview_urls": true,
+  "previews": {},
   "assets": {
     "directory": "_site",
     "binding": "ASSETS",
