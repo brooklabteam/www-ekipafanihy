@@ -49,4 +49,5 @@ The site runs as the Cloudflare Worker `www-ekipafanihy` (moved from Cloudflare 
 
 - `wrangler.jsonc`: serves `_site`, runs `src/worker.js` first only for `/pio/*`, and enables `workers.dev` preview URLs. The production domain is a Custom Domain set in the dashboard, not here.
 - `src/worker.js`: the Plausible proxy. `ANALYTICS_HOSTS` is the one per-site line; canonical copy is `www-infra/shared/src/worker.js`. Only `ekipafanihy.org` forwards to Plausible; previews and `workers.dev` get an inert response.
+- Dashboard build settings (Worker → Settings → Builds), both for production and for preview builds: build command `npm run build`, root directory `/`. Production deploys with `npx wrangler deploy`; preview builds use `npx wrangler preview`.
 - `package.json` has Astro and `wrangler`; `.node-version` pins Node. CI runs `npm run build`, the link check, `npm audit --audit-level=high` and `wrangler deploy --dry-run`.
