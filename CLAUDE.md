@@ -4,7 +4,7 @@
 
 This is the [Ekipa Fanihy](https://ekipafanihy.org) website — an [Astro](https://astro.build) static site deployed as a Cloudflare Worker (static assets). It shares the same base structure as the [Brook Lab website](https://brooklab.org) ([brooklabteam/www](https://github.com/brooklabteam/www)).
 
-**Not Jekyll any more (since 2026-12-12).** This site was ported to Astro first, as the pilot for the other three Brook Lab sites; see `brooklabteam/www-infra` `topics/ssg-migration.md`. The [brooklabteam/www CLAUDE.md](https://github.com/brooklabteam/www/blob/main/CLAUDE.md) still describes the Jekyll sites, so its notes on layouts, `_config.yml` and `bundle` do not apply here.
+**Not Jekyll any more (since 2026-12-12).** This site was ported to Astro first, as the pilot for the other three Brook Lab sites; see `brooklabteam/www-infra` `topics/ssg-migration.md`. All four Brook Lab sites are on Astro now; the [brooklabteam/www CLAUDE.md](https://github.com/brooklabteam/www/blob/main/CLAUDE.md) is the fullest guide to the shared conventions (news posts are www-only).
 
 ## Local Development
 
@@ -51,3 +51,4 @@ The site runs as the Cloudflare Worker `www-ekipafanihy` (moved from Cloudflare 
 - `src/worker.js`: the Plausible proxy. `ANALYTICS_HOSTS` is the one per-site line; canonical copy is `www-infra/shared/src/worker.js`. Only `ekipafanihy.org` forwards to Plausible; previews and `workers.dev` get an inert response.
 - Dashboard build settings (Worker → Settings → Builds), both for production and for preview builds: build command `npm run build`, root directory `/`. Production deploys with `npx wrangler deploy`; preview builds use `npx wrangler preview`.
 - `package.json` has Astro and `wrangler`; `.node-version` pins Node. CI runs `npm run build`, the link check, `npm audit --audit-level=high` and `wrangler deploy --dry-run`.
+- `public/_redirects` rules need an explicit status code (e.g. `301`): Cloudflare defaults to 302 when none is written. CI enforces this.
