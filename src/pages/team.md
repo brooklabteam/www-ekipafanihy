@@ -1,7 +1,6 @@
 ---
-layout: page
+layout: ../layouts/Page.astro
 title: Team
-permalink: /team
 ---
 ## New Members
 

@@ -6,11 +6,13 @@
 www.Rproj
 .DS_Store
 
-# Jekyll build output
+# Build output
 _site/
-.jekyll-cache/
 
 # Cloudflare Worker tooling
 node_modules/
 .wrangler/
 .dev.vars*
+
+# Astro
+.astro/
