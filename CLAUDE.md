@@ -45,7 +45,7 @@ Many pages (in `src/pages/`) have both English and Malagasy versions:
 
 ### Cloudflare Worker
 
-The site runs as the Cloudflare Worker `www-ekipafanihy` (moved from Cloudflare Pages in December 2026; the Pages project is deleted). Workers Builds builds `main` with `npm run build` (set in the dashboard) and runs `npx wrangler deploy`. Hosting and DNS details live in `brooklabteam/www-infra`.
+The site runs as the Cloudflare Worker `www-ekipafanihy` (moved from Cloudflare Pages in December 2026; the Pages project is deleted). Workers Builds builds `main` with `npm run build` (set in the dashboard) and runs `npx wrangler deploy`. Preview builds for other branches and PRs have their own build command in the same Builds settings, so set `npm run build` there too. Hosting and DNS details live in `brooklabteam/www-infra`.
 
 - `wrangler.jsonc`: serves `_site`, runs `src/worker.js` first only for `/pio/*`, and enables `workers.dev` preview URLs. The production domain is a Custom Domain set in the dashboard, not here.
 - `src/worker.js`: the Plausible proxy. `ANALYTICS_HOSTS` is the one per-site line; canonical copy is `www-infra/shared/src/worker.js`. Only `ekipafanihy.org` forwards to Plausible; previews and `workers.dev` get an inert response.
